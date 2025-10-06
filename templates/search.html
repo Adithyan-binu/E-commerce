@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Avodha Shopping</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="eCommerce HTML Template Free Download" name="keywords">
+        <meta content="eCommerce HTML Template Free Download" name="description">
+
+        <!-- Favicon -->
+        <link href="img/favicon.ico" rel="icon">
+
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400|Source+Code+Pro:700,900&display=swap" rel="stylesheet">
+
+        <!-- CSS Libraries -->
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link href="{% static 'lib/slick/slick.css' %}" rel="stylesheet">
+        <link href="{% static 'lib/slick/slick-theme.css' %}" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="{% static 'css/style.css' %}" rel="stylesheet">
+        <style>
+            .dropbtn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            }
+
+            .dropdown {
+            position: relative;
+            display: inline-block;
+            padding-left: 56px;
+            margin-right: 30px;
+            }
+
+            .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            }
+
+            .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            }
+
+            .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            }
+
+            .dropdown:hover .dropdown-content {
+            display: block;
+            }
+
+            .dropdown:hover .dropbtn {
+            background-color: #3e8e41;
+            }
+        </style>
+    </head>
+
+    <body>
+        
+        <!-- Nav Bar Start -->
+       
+        <!-- Bottom Bar End -->       
+        
+        <!-- Main Slider Start -->
+        
+
+                    
+                    {% for i in pr %}
+                    <li class="one_third">
+                        
+                                <figure><a class="imgover" href={{i.get_url}}><img src="{{i.img.url}}" alt="" style="height: 300px;width: 300px;" ></a>
+                                <figcaption>
+                                    <h6 class="heading">{{i.name}}</h6>
+                                    <p>{{i.desc|truncatechars:17}}</p>
+                                    <br>
+                                    <p>Price: {{i.price}} Rs</p>
+                                    <br>
+                                    <p>Stock Left: {{i.stock}}</p>
+                                </figcaption>
+                                </figure>
+                                
+                                
+                                    
+                                    <!-- <a class="btn" href=""><i class="fa fa-shopping-cart"></i>Shop Now</a> -->
+                    </li>         
+                    {% endfor %}       
+                           
+                </div>
+            </div>
+        </div>
+        <!-- Main Slider End -->      
+        
+        <!-- Brand Start -->
+       
+        <!-- Brand End -->      
+        
+        <!-- Feature Start-->
+        
+        <!-- Feature End-->      
+        
+        <!-- Category Start-->
+        
+        <!-- Category End-->       
+        
+        <!-- Call to Action Start -->
+        
+        <!-- Call to Action End -->       
+        
+        <!-- Featured Product Start -->
+        
+        <!-- Featured Product End -->       
+        
+        <!-- Newsletter Start -->
+        
+        <!-- Newsletter End -->        
+        
+        <!-- Recent Product Start -->
+        <!-- Recent Product End -->
+        
+        <!-- Review Start -->
+        
+        <!-- Review End -->        
+        
+        <!-- Footer Start -->
+       
+                    
+                    
+
+                    
+
+                    
+            
+        <!-- Footer End -->
+        
+        <!-- Footer Bottom Start -->
+        
+        <!-- Footer Bottom End -->       
+        
+        <!-- Back to Top -->
+        <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+        
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+        <script src="{% static 'lib/slick/slick.min.js' %}"></script>
+        
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+        {% endblock %}
+    </body>
+</html>

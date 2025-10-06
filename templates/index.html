@@ -1,0 +1,287 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Avodha Shopping</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="eCommerce HTML Template Free Download" name="keywords">
+        <meta content="eCommerce HTML Template Free Download" name="description">
+
+        <!-- Favicon -->
+        <link href="img/favicon.ico" rel="icon">
+
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400|Source+Code+Pro:700,900&display=swap" rel="stylesheet">
+
+        <!-- CSS Libraries -->
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link href="{% static 'lib/slick/slick.css' %}" rel="stylesheet">
+        <link href="{% static 'lib/slick/slick-theme.css' %}" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="{% static 'css/style.css' %}" rel="stylesheet">
+        <style>
+            .dropbtn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            }
+
+            .dropdown {
+            position: relative;
+            display: inline-block;
+            padding-left: 10px;
+            margin-right: 30px;
+            }
+
+            .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            }
+
+            .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            }
+
+            .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            }
+
+            .dropdown:hover .dropdown-content {
+            display: block;
+            }
+
+            .dropdown:hover .dropbtn {
+            background-color: #3e8e41;
+            }
+        </style>
+    </head>
+
+    <body>
+        
+        <!-- Nav Bar Start -->
+        
+        <!-- Bottom Bar End -->       
+        
+        <!-- Main Slider Start -->
+        <div class="header">
+            <div class="container-fluid">
+                <div class="row">
+
+                    <div class="dropdown">
+                      <button class="dropbtn">Filter</button>
+                        <div class="dropdown-content">
+                            <a href="/">All Products</a>
+                            {% for i in ct %}
+                            <a href={{i.get_url}}>{{i.name}}</a>
+                            
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    
+                    {% for i in pg.object_list %}
+                    <li class="one_third">
+                        
+                                <figure><a class="imgover" href={{i.get_url}}><img src="{{i.img.url}}" alt="" style="height: 300px;width: 300px;" ></a>
+                                <figcaption>
+                                    <h6 class="heading">{{i.name}}</h6>
+                                    <p>{{i.desc|truncatechars:17}}</p>
+                                    <br>
+                                   
+                                </figcaption>
+                                </figure>
+                                
+                                
+                                    
+                                    <!-- <a class="btn" href=""><i class="fa fa-shopping-cart"></i>Shop Now</a> -->
+                    </li>         
+                    {% endfor %}       
+                           
+                </div>
+            </div>
+        </div>
+        <!-- Main Slider End -->      
+        
+        <!-- Brand Start -->
+       
+        <!-- Brand End -->      
+        
+        <!-- Feature Start-->
+        <div class="feature">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-lg-3 col-md-6 feature-col">
+                        <div class="feature-content">
+                            <i class="fab fa-cc-mastercard"></i>
+                            <h2>Secure Payment</h2>
+                            <p>
+                                Lorem ipsum dolor sit amet consectetur elit
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6 feature-col">
+                        <div class="feature-content">
+                            <i class="fa fa-comments"></i>
+                            <h2>24/7 Support</h2>
+                            <p>
+                                Lorem ipsum dolor sit amet consectetur elit
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Feature End-->      
+        
+        <!-- Category Start-->
+        <div class="category">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="category-item ch-400">
+                            <img src="{% static 'img/category-3.jpg' %}" />
+                            <a class="category-name" href="">
+                                <p>Some text goes here that describes the image</p>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    
+                   
+                </div>
+            </div>
+        </div>
+        <!-- Category End-->       
+        
+        <!-- Call to Action Start -->
+        <div class="call-to-action">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h1>call us for any queries</h1>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="tel:0123456789">+012-345-6789</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Call to Action End -->       
+        
+        <!-- Featured Product Start -->
+        <div class="featured-product product">
+            <div class="container-fluid">
+                <div class="section-header">
+                    <h1>Featured Product</h1>
+                </div>
+                <div class="row align-items-center product-slider product-slider-4">
+                    <div class="col-lg-3">
+                        <div class="product-item">
+                            <div class="product-title">
+                                <a href="#">Product Name</a>
+                                <div class="ratting">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="product-image">
+                                <a href="product-detail.html">
+                                    <img src="{% static 'img/product-2.jpg' %}" alt="Product Image">
+                                </a>
+                                <div class="product-action">
+                                    <a href="#"><i class="fa fa-cart-plus"></i></a>
+                                    <a href="#"><i class="fa fa-heart"></i></a>
+                                    <a href="#"><i class="fa fa-search"></i></a>
+                                </div>
+                            </div>
+                            <div class="product-price">
+                                <h3><span>$</span>99</h3>
+                                <a class="btn" href=""><i class="fa fa-shopping-cart"></i>Buy Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+            </div>
+
+        </div>
+        <!-- Featured Product End -->       
+        
+        <!-- Newsletter Start -->
+        
+        <!-- Newsletter End -->        
+        
+        <!-- Recent Product Start -->
+        <!-- Recent Product End -->
+        
+        <!-- Review Start -->
+            <center>
+                {% for p in pg.paginator.page_range %}
+
+                <a href="?page={{p}}" class="btn btn light btn-sm {% if pg.number == p %} active {% endif %}">{{p}}</a>
+
+                {% endfor %}
+            </center>
+        <!-- Review End -->        
+        
+        <!-- Footer Start -->
+        <div class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-widget">
+                            
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+
+                    
+
+                    
+                </div>
+                
+                
+            </div>
+            
+        </div>
+        <!-- Footer End -->
+        
+        <!-- Footer Bottom Start -->
+        
+        <!-- Footer Bottom End -->       
+        
+        <!-- Back to Top -->
+        <a href="/" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+        
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+        <script src="{% static 'lib/slick/slick.min.js' %}"></script>
+        
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+        
+    </body>
+</html>
+{% endblock %}
